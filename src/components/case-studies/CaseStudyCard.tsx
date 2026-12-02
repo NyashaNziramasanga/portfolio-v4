@@ -14,6 +14,7 @@ import {
 } from "../../styles/Typography.stylex";
 import { breakpoints } from "../../styles/Breakpoints.stylex";
 import { shadows } from "../../styles/Shadows.stylex";
+import { motion } from "../../styles/Motion.stylex";
 import { layout } from "../../styles/Layout.stylex";
 
 function DetailList({ title, items }: { title: string; items: string[] }) {
@@ -229,6 +230,11 @@ const styles = stylex.create({
     flexShrink: 0,
     color: colors.textMuted,
     transitionProperty: "transform",
+    transitionDuration: {
+      default: motion.normal,
+      [motion.reduce]: motion.instant,
+    },
+    transitionTimingFunction: motion.easeOut,
   },
   chevronOpen: {
     transform: "rotate(180deg)",
