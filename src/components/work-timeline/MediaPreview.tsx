@@ -87,19 +87,10 @@ export function MediaPreview({ project }: { project: Project }) {
       decoding="async"
       width={590}
       height={1280}
-      {...stylex.props(styles.media, styles.image, styles.floating)}
+      {...stylex.props(styles.media, styles.image)}
     />
   );
 }
-
-const float = stylex.keyframes({
-  "0%, 100%": {
-    transform: "translateY(0)",
-  },
-  "50%": {
-    transform: "translateY(-6px)",
-  },
-});
 
 const styles = stylex.create({
   article: {
@@ -112,13 +103,6 @@ const styles = stylex.create({
       default: shadows.media,
       [stylex.when.ancestor(":hover")]: shadows.mediaHover,
     },
-    animationName: {
-      default: null,
-      [motion.allow]: float,
-    },
-    animationDuration: motion.floatDuration,
-    animationTimingFunction: motion.easeInOut,
-    animationIterationCount: "infinite",
   },
   videoButton: {
     position: "relative",
@@ -130,7 +114,12 @@ const styles = stylex.create({
     overflow: "hidden",
     borderRadius: radii.xl,
     boxShadow: shadows.mediaStrong,
-    outline: "none",
+    outline: {
+      ":focus-visible": "solid",
+    },
+    outlineColor: colors.accentText,
+    outlineWidth: 2,
+    outlineOffset: 2,
   },
   poster: {
     height: "100%",
@@ -197,14 +186,5 @@ const styles = stylex.create({
     height: "auto",
     maxWidth: "100%",
     objectFit: "contain",
-  },
-  floating: {
-    animationName: {
-      default: null,
-      [motion.allow]: float,
-    },
-    animationDuration: motion.floatDuration,
-    animationTimingFunction: motion.easeInOut,
-    animationIterationCount: "infinite",
   },
 });
