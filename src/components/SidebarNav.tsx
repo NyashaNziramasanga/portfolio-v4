@@ -70,14 +70,12 @@ const styles = stylex.create({
       default: colors.transparent,
       ":hover": colors.surfaceHoverAlpha60,
     },
-    transform: {
-      default: null,
-      ":hover": "scale(1.01)",
-      [motion.reduce]: "none",
+    transitionProperty: "color, background-color",
+    transitionDuration: {
+      default: motion.fast,
+      [motion.reduce]: motion.instant,
     },
-    transitionProperty: "transform, color, background-color, font-weight",
-    transitionDuration: motion.slow,
-    transitionTimingFunction: motion.easeInOut,
+    transitionTimingFunction: motion.easeOut,
   },
   active: {
     fontWeight: fontWeights.semibold,
