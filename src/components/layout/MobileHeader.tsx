@@ -12,6 +12,7 @@ import {
 } from "../../styles/Typography.stylex";
 import { breakpoints } from "../../styles/Breakpoints.stylex";
 import { shadows } from "../../styles/Shadows.stylex";
+import { motion } from "../../styles/Motion.stylex";
 import { layout } from "../../styles/Layout.stylex";
 
 export function MobileHeader({
@@ -36,6 +37,7 @@ export function MobileHeader({
         ref={buttonRef}
         onClick={onToggle}
         {...stylex.props(styles.button)}
+        aria-expanded={isOpen}
         aria-label={isOpen ? "Close menu" : "Open menu"}
       >
         {isOpen ? (
@@ -84,6 +86,10 @@ const styles = stylex.create({
     color: colors.textMuted,
   },
   button: {
+    "--menu-press-scale": {
+      default: "1",
+      ":active": "0.97",
+    },
     display: "inline-flex",
     minHeight: layout.touchTarget,
     minWidth: layout.touchTarget,
@@ -102,6 +108,13 @@ const styles = stylex.create({
     transitionProperty: "color, background-color",
   },
   icon: {
+    transform: {
+      default: "none",
+      [motion.allow]: "scale(var(--menu-press-scale))",
+    },
+    transitionProperty: "transform",
+    transitionDuration: motion.fast,
+    transitionTimingFunction: motion.easeOut,
     width: 24,
     height: 24,
   },
