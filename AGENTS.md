@@ -11,7 +11,7 @@ Portfolio v4 — a personal portfolio website for Nyasha Nziramasanga (Senior So
 
 - **Framework:** React 18 + TypeScript (strict mode)
 - **Bundler:** Vite 5
-- **Package Manager:** Bun (1.2.22)
+- **Package Manager:** Bun (1.5.0)
 - **Styling:** StyleX with compile-time extraction through `@stylexjs/unplugin`
 - **Icons:** simple-icons (brand/tech icons), lucide-react (UI icons)
 - **Analytics:** @vercel/analytics
