@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "license": "MIT",
-  "packageManager": "bun@1.2.22",
+  "packageManager": "bun@1.5.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
