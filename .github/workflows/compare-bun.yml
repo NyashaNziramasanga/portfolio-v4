@@ -1,4 +1,4 @@
-name: Bun comparison
+name: Portfolio Bun comparison
 on:
   push:
     branches: [bench/bun-12]
@@ -26,7 +26,7 @@ jobs:
             export PATH="/tmp/$v:$original"
             cp /tmp/pkg package.json
             if [ "$v" = old ]; then sed -i 's/bun@1.5.0/bun@1.2.22/' package.json; fi
-            rm -rf node_modules dist *.tsbuildinfo
+            rm -rf node_modules dist tsconfig.tsbuildinfo tsconfig.app.tsbuildinfo
             export BUN_INSTALL_CACHE_DIR=/tmp/cache-$v
             start=$(date +%s%3N)
             bun install --frozen-lockfile >/tmp/install
