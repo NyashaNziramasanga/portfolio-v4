@@ -1,0 +1,51 @@
+name: Bun comparison
+on:
+  push:
+    branches: [bench/bun-12]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.2.22
+      - run: mkdir /tmp/old && cp "$(which bun)" /tmp/old/bun
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.5.0
+      - name: Compare installs and clean builds
+        run: |
+          mkdir /tmp/new && cp "$(which bun)" /tmp/new/bun
+          original="$PATH"
+          cp package.json /tmp/pkg
+          for v in old new new old old new new old; do
+            export PATH="/tmp/$v:$original"
+            cp /tmp/pkg package.json
+            if [ "$v" = old ]; then sed -i 's/bun@1.5.0/bun@1.2.22/' package.json; fi
+            rm -rf node_modules dist *.tsbuildinfo
+            export BUN_INSTALL_CACHE_DIR=/tmp/cache-$v
+            start=$(date +%s%3N)
+            bun install --frozen-lockfile >/tmp/install
+            mid=$(date +%s%3N)
+            bun run build >/tmp/build
+            end=$(date +%s%3N)
+            echo RESULT "$v" "$(bun --version)" "$((mid-start))" "$((end-mid))"
+            find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum
+            if [ ! -d /tmp/site-$v ]; then cp -r dist /tmp/site-$v; fi
+          done
+      - name: Lighthouse
+        run: |
+          for profile in desktop mobile; do
+            config=lighthouserc.json
+            if [ "$profile" = mobile ]; then config=lighthouserc.mobile.json; fi
+            for v in old new; do
+              rm -rf .lighthouseci dist
+              cp -r /tmp/site-$v dist
+              node_modules/.bin/lhci collect --config=./$config
+              node -e 'for(const f of require("fs").readdirSync(".lighthouseci").filter(x=>/^lhr-.*json$/.test(x))){const r=require("./.lighthouseci/"+f); console.log("SCORE",process.argv[1],r.configSettings.formFactor,r.categories.performance.score,...["first-contentful-paint","largest-contentful-paint","total-blocking-time","cumulative-layout-shift"].map(k=>r.audits[k].numericValue))}' "$v"
+            done
+          done
